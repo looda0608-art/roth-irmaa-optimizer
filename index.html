@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roth Conversion &amp; IRMAA Cliff Calculator 2026–2027 — LoodaTools</title>
+<meta name="description" content="How much Roth conversion fits before the next federal bracket and the next Medicare IRMAA cliff, on the published 2026 and 2027 IRS and CMS tables. No login.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://loodatools.com/roth-irmaa-optimizer/">
+<meta name="theme-color" content="#f5f7fb">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoodaTools">
+<meta property="og:title" content="Roth conversion &amp; IRMAA cliff calculator — 2026 and 2027">
+<meta property="og:description" content="Convert up to the next bracket or the next Medicare IRMAA cliff. Published 2026 and 2027 tables, the 2-year lookback, the senior deduction phase-out and the 0/15/20% gains stack, in one screen.">
+<meta property="og:url" content="https://loodatools.com/roth-irmaa-optimizer/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://loodatools.com/roth-irmaa-optimizer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Roth conversion and Medicare IRMAA cliff optimizer for 2026 and 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roth conversion &amp; IRMAA cliff calculator — 2026 / 2027">
+<meta name="twitter:description" content="The federal bracket headroom and the IRMAA cliff in one screen, with the published IRS and CMS tables.">
+<meta name="twitter:image" content="https://loodatools.com/roth-irmaa-optimizer/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 22V10m0 6h14m0-6v12' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20261216a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://loodatools.com/roth-irmaa-optimizer/#app",
+      "name": "Roth Conversion & IRMAA Cliff Optimizer",
+      "url": "https://loodatools.com/roth-irmaa-optimizer/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Computes the federal income tax on a traditional-to-Roth IRA conversion for tax year 2026 or 2027 using the published inflation-adjusted brackets, the standard deduction, the enhanced senior deduction with its 6% phase-out and the 0/15/20% capital-gain stack, then applies the Medicare Part B and Part D income-related monthly adjustment amounts (IRMAA) for the premium year two years later and reports the headroom to the next bracket and to the next IRMAA cliff.",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "2026 and 2027 federal brackets and standard deduction from Rev. Proc. 2025-32 and 2026-35",
+        "Medicare IRMAA cliffs for the 2026 and 2027 premium years, single / joint / separate",
+        "Two-year lookback: the conversion year and the premium year it moves",
+        "Enhanced senior deduction ($6,000 per person) and its 6% MAGI phase-out",
+        "3.8% net investment income tax effect of a higher MAGI",
+        "Long-term gains and qualified dividends stacked into the 0/15/20% bands",
+        "Effective rate, all-in rate including IRMAA, and break-even years"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Web tools", "item": "https://loodatools.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Roth conversion & IRMAA cliff optimizer", "item": "https://loodatools.com/roth-irmaa-optimizer/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does one dollar over an IRMAA threshold cost so much?",
+          "acceptedAnswer": { "@type": "Answer", "text": "IRMAA is a cliff, not a phase-in. Crossing a MAGI threshold by a single dollar puts you in the next premium band for the whole year, for both spouses if both are on Medicare. In 2027 the first cliff raises the Part B premium from $209.40 to $293.10 a month and adds a $15.40 Part D adjustment, which is $1,189.20 a year for one person and $2,378.40 for a couple." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which year's IRMAA brackets apply to my conversion?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Premiums use the tax return from two years earlier, so a 2025 conversion sets 2027 premiums, a 2026 conversion sets 2028 premiums and a 2027 conversion sets 2029 premiums. CMS publishes each premium year in November of the year before. This page lets you pick the published schedule; the 2027 schedule is the most recent one, and it is the closest available picture of the thresholds your conversion will face. Thresholds are indexed to inflation, so the real cliff two years out is usually a few thousand dollars higher." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the calculator estimate MAGI?",
+          "acceptedAnswer": { "@type": "Answer", "text": "MAGI for IRMAA is adjusted gross income plus tax-exempt interest, plus excluded foreign earned income and a few housing allowances. Enter your AGI before the conversion and, if you hold municipal bonds, the tax-exempt interest separately. Qualified dividends and long-term gains are already inside AGI, so they raise the IRMAA side of the calculation without being taxable at ordinary rates." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do I have to enter capital gains separately?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Because a conversion pushes gains up the 0/15/20% ladder. The 0% band is only as wide as the room between your ordinary taxable income and the top of that band. Converting $1 of ordinary income can move a dollar of long-term gain from the 0% band into the 15% band, which makes the real marginal cost of that dollar 12% or 22% plus 15% — the 27% zone retirees hit without noticing." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the $6,000 senior deduction and why does converting reduce it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The Working Families Tax Cuts created an extra deduction of $6,000 per person age 65 or older for tax years 2025 through 2028, on top of the ordinary standard deduction. It is reduced by 6% of MAGI above $75,000 for single filers and $150,000 for joint filers, and married couples filing separately cannot claim it. A Roth conversion raises MAGI, so each dollar of conversion in that range also removes six cents of deduction, which adds about 1.4 to 2.2 percentage points to the true marginal rate." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a Roth conversion trigger the 3.8% net investment income tax?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The conversion itself is not net investment income, so it is never directly taxed by section 1411. It raises MAGI, though, and once MAGI passes $200,000 single, $250,000 joint or $125,000 separate, your interest, dividends, rents and capital gains become exposed to the surtax up to the amount of that investment income. This page prices that effect separately so the all-in rate is honest." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the break-even number a forecast?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It answers one narrow question: if the tax on the conversion is paid from outside the IRA and the converted money grows at 5% a year, how long before the tax-free growth outweighs paying a lower rate later? When your future bracket is above the all-in rate the conversion wins on rate from day one and the answer is immediate. Otherwise the number grows quickly and is very sensitive to the return you assume." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I convert to the top of a bracket or up to an IRMAA cliff?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Whichever edge comes first. Fill the cheaper of the two: a conversion that stops exactly at a cliff edge can be worth thousands more than one that sails $500 past it, because the cliff costs the full annual premium jump for a single dollar of income. Run both amounts here and compare the all-in rate before you submit the paperwork." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this include state income tax?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It models federal ordinary brackets, the federal standard and senior deductions, the 0/15/20% capital-gain bands, the 3.8% surtax and Medicare premiums. Most states tax a conversion in the year it happens at their own ordinary rates, and a few exempt part of retirement income, so the state bill is additional and can be material in California, New York, Oregon or Minnesota." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="https://loodatools.com/" aria-label="LoodaTools home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor" opacity=".12"/><path d="M9 22V10m0 6h14m0-6v12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
+      <span>Looda<b>Tools</b></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#method">Method</a>
+      <a href="#examples">Examples</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark">◐ Theme</button>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <p class="eyebrow">Roth conversion · United States · tax years 2026 and 2027</p>
+  <h1>Convert up to the bracket — or up to the <em>IRMAA cliff</em>.</h1>
+  <p class="lede">
+    A traditional-to-Roth conversion is a bet that today's rate is lower than tomorrow's. The two edges that
+    decide how big the bet should be are the next federal bracket and the next Medicare income-related
+    premium cliff. This page puts both on one screen with the published 2026 and 2027 tables, and prices the
+    effects most calculators leave out: the senior deduction phase-out, the 3.8% surtax and long-term gains
+    being pushed out of the 0% band.
+  </p>
+  <div class="badges">
+    <span class="badge">No login</span>
+    <span class="badge">Runs in your browser</span>
+    <span class="badge">Rev. Proc. 2025-32 &amp; 2026-35</span>
+    <span class="badge">CMS 2026 &amp; 2027 IRMAA</span>
+  </div>
+</section>
+
+<section class="layout wrap" id="calculator">
+  <form class="panel" id="inputs" autocomplete="off" novalidate>
+    <h2>Your numbers</h2>
+    <p class="hint">Everything runs locally. Nothing you type leaves the page.</p>
+
+    <div class="field">
+      <span class="label" id="yearLabel">Tax year of the conversion</span>
+      <div class="seg" role="radiogroup" aria-labelledby="yearLabel">
+        <label><input type="radio" name="year" value="2026"><span>2026</span></label>
+        <label><input type="radio" name="year" value="2027" checked><span>2027</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label" id="statusLabel">Filing status</span>
+      <div class="seg" role="radiogroup" aria-labelledby="statusLabel" style="grid-template-columns:1fr 1fr">
+        <label><input type="radio" name="status" value="single"><span>Single</span></label>
+        <label><input type="radio" name="status" value="mfj" checked><span>Married filing jointly</span></label>
+        <label><input type="radio" name="status" value="mfs"><span>Married filing separately</span></label>
+        <label><input type="radio" name="status" value="hoh"><span>Head of household</span></label>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="age">Your age</label>
+        <input id="age" type="number" min="18" max="110" step="1" value="63" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="spouseAge">Spouse's age</label>
+        <input id="spouseAge" type="number" min="18" max="110" step="1" value="61" inputmode="numeric">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="agi">AGI before the conversion ($)</label>
+      <input id="agi" type="number" min="0" step="1000" value="120000" inputmode="numeric">
+      <p class="hint">Line 11 of last year's 1040 is a good starting point, minus the conversion you are testing.</p>
+    </div>
+
+    <div class="field">
+      <label for="conv">Roth conversion amount ($)</label>
+      <input id="conv" type="number" min="0" step="1000" value="60000" inputmode="numeric">
+      <input id="convRange" type="range" min="0" max="400000" step="1000" value="60000" aria-label="Conversion amount slider">
+    </div>
+
+    <details class="fold" id="more">
+      <summary>Capital gains, tax-exempt interest, net investment income</summary>
+      <div class="field">
+        <label for="ltcg">Long-term gains + qualified dividends ($)</label>
+        <input id="ltcg" type="number" min="0" step="1000" value="0" inputmode="numeric">
+        <p class="hint">Inside AGI already. Needed to price the push from the 0% band to 15%.</p>
+      </div>
+      <div class="field">
+        <label for="taxExempt">Tax-exempt interest ($)</label>
+        <input id="taxExempt" type="number" min="0" step="1000" value="0" inputmode="numeric">
+        <p class="hint">Municipal bond interest. Not in AGI, but it counts toward IRMAA MAGI.</p>
+      </div>
+      <div class="field">
+        <label for="nii">Net investment income ($)</label>
+        <input id="nii" type="number" min="0" step="1000" value="0" inputmode="numeric">
+        <p class="hint">Interest, dividends, rents, gains — the base the 3.8% surtax applies to.</p>
+      </div>
+    </details>
+
+    <div class="row2" style="margin-top:14px">
+      <div class="field">
+        <label for="ira">Traditional IRA balance ($)</label>
+        <input id="ira" type="number" min="0" step="5000" value="850000" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="future">Expected future bracket</label>
+        <select id="future">
+          <option value="0.10">10%</option>
+          <option value="0.12">12%</option>
+          <option value="0.22">22%</option>
+          <option value="0.24" selected>24%</option>
+          <option value="0.32">32%</option>
+          <option value="0.35">35%</option>
+          <option value="0.37">37%</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="switch" for="medicare">
+        <input type="checkbox" id="medicare" checked>
+        <span>Include Medicare IRMAA — you or your spouse is on Medicare, or turns 65 within two years</span>
+      </label>
+    </div>
+    <div class="field">
+      <label for="irmaaYear">IRMAA schedule to apply</label>
+      <select id="irmaaYear">
+        <option value="2027" selected>2027 Part B / Part D (published 2026-11-17)</option>
+        <option value="2026">2026 Part B / Part D (published 2025-11-14)</option>
+      </select>
+      <p class="hint" id="lookback">A 2027 conversion moves your 2029 premiums. CMS has not published 2029; the 2027 schedule is the closest published picture.</p>
+    </div>
+
+    <p class="privacy">No account, no upload, no analytics on your inputs. The share link carries your numbers in the URL fragment of the page, so only share it with people you are comfortable seeing them.</p>
+  </form>
+
+  <div class="results">
+    <div class="panel">
+      <div class="verdict-head">
+        <p class="label">Federal tax on this conversion</p>
+        <p class="big pos" id="bigTax">—</p>
+        <p class="verdict-sub" id="verdictSub">—</p>
+      </div>
+      <dl class="stats">
+        <div class="stat"><dt>Effective rate</dt><dd id="kEff">—</dd><span class="sub" id="kEffSub">federal income tax only</span></div>
+        <div class="stat"><dt>All-in rate</dt><dd id="kAllIn">—</dd><span class="sub">tax + NIIT + IRMAA</span></div>
+        <div class="stat"><dt>To next bracket</dt><dd id="kBracket">—</dd><span class="sub" id="kBracketSub">taxable income</span></div>
+        <div class="stat"><dt>To next IRMAA cliff</dt><dd id="kCliff">—</dd><span class="sub" id="kCliffSub">MAGI</span></div>
+      </dl>
+      <div class="alerts" id="alerts" role="status" aria-live="polite"></div>
+
+      <div class="chart-box" id="chartBox">
+        <svg id="chart" role="img" aria-label="Your income and conversion against the federal brackets and the IRMAA cliffs"></svg>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--accent2)"></i>Income before conversion</span>
+        <span><i style="background:var(--accent)"></i>Conversion</span>
+        <span><i style="background:var(--bad)"></i>IRMAA cliff (MAGI)</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="pngBtn" type="button">⬇ Save result card (PNG)</button>
+        <button class="btn" id="shareBtn" type="button">🔗 Copy share link</button>
+        <button class="btn" id="copyBtn" type="button">📋 Copy summary</button>
+      </div>
+    </div>
+
+    <div class="sub-panel">
+      <h2 class="panel-title">Line by line</h2>
+      <div class="table-wrap">
+        <table aria-label="Conversion breakdown">
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub-panel" id="irmaaCard">
+      <h2 class="panel-title">IRMAA bands <span class="hint" id="irmaaCaption"></span></h2>
+      <div class="table-wrap">
+        <table aria-label="Medicare IRMAA bands">
+          <thead><tr><th scope="col">MAGI band</th><th scope="col">Part B /mo</th><th scope="col">Part D /mo</th><th scope="col">Extra /yr</th></tr></thead>
+          <tbody id="irmaaBody"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="irmaaNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="method">
+  <h2>How the numbers are produced</h2>
+  <p>
+    Every figure on this page comes from a published table, and the arithmetic is short enough to check by hand.
+    The engine is a single JavaScript file with no dependencies, and it is tested against an independent Python
+    re-implementation on four thousand random household scenarios before each release.
+  </p>
+
+  <h3>1 · Taxable income</h3>
+  <div class="formula">taxable income = AGI − (standard deduction + aged add-on × people 65+ + senior deduction)
+senior deduction = max(0, $6,000 × people 65+ − 6% × max(0, MAGI − $75,000 single / $150,000 joint))</div>
+  <p>
+    AGI before the conversion is what you enter. The standard deduction is the Rev. Proc. amount for your filing
+    status; a filer 65 or older adds $1,700 (2027, $2,050 if unmarried) plus the temporary $6,000 senior deduction.
+    Married filing separately cannot claim the senior deduction at all.
+  </p>
+
+  <h3>2 · Federal income tax</h3>
+  <div class="formula">tax = Σ band rate × income inside the band   (ordinary taxable income)
+    + 0% / 15% / 20% on long-term gains stacked above ordinary taxable income</div>
+  <p>
+    Gains are not taxed in isolation: they stack on top of ordinary taxable income, so a conversion can push
+    existing gains from the 0% band into the 15% band. That is why the marginal cost of a conversion is sometimes
+    27% when your bracket says 12% or 22%.
+  </p>
+
+  <h3>3 · Medicare IRMAA</h3>
+  <div class="formula">MAGI = AGI + tax-exempt interest (+ excluded foreign income, not modelled)
+premium year = income year + 2
+extra premium = (Part B band + Part D adjustment − base Part B) × 12 × people on Medicare</div>
+  <p>
+    The band thresholds, Part B totals and Part D adjustments are the CMS figures for the premium year you select.
+    A 2026 conversion is judged against 2028 premiums; the 2028 announcement is due in November 2027, so the 2027
+    schedule is the closest published guide. Thresholds rise with inflation, which is why a conversion parked
+    exactly on today's cliff is usually still inside it two years later — but not by much.
+  </p>
+
+  <h3>4 · All-in rate and break-even</h3>
+  <div class="formula">all-in rate = (Δ federal tax + Δ NIIT + Δ IRMAA) ÷ conversion
+break-even years = ln(all-in rate ÷ future rate) ÷ ln(1.05)</div>
+  <p>
+    The break-even figure assumes the conversion tax is paid from money outside the IRA and that the converted
+    balance grows at 5% a year. When your future bracket is higher than the all-in rate, converting wins on rate
+    immediately and the exponent is negative, reported as zero. When it is lower, the conversion is a bet on a
+    long horizon, and the number of years grows fast.
+  </p>
+  <p class="src">
+    Sources: IRS Rev. Proc. 2025-32 (tax year 2026), Rev. Proc. 2026-35 and IR-2026-133 (tax year 2027),
+    IRC §151(d)(5)(C) and IRS Pub. 6142 (senior deduction), IRC §1411 (net investment income tax),
+    CMS 2026 and 2027 Medicare Part B fact sheets, SSA POMS HI 01101.020 (2027 IRMAA tables).
+  </p>
+</section>
+
+<section class="section wrap" id="examples">
+  <h2>Two worked examples</h2>
+
+  <h3>A couple converting $60,000 with one spouse two years from Medicare</h3>
+  <p>
+    Married filing jointly, ages 63 and 61, $120,000 of AGI before the conversion, tax year 2026, Medicare
+    toggle on. Taxable income goes from $87,800 to $147,800, all of it inside the 22% band, so the federal tax
+    rises from $10,040 to $21,940 — <strong>$11,900</strong>, or 19.8% of the conversion. MAGI reaches
+    $180,000, still inside the first band of the 2027 IRMAA schedule that stands in for the unpublished 2028
+    one, so the premium does not move. There is $63,600 of room before the 24% band and $44,000 before the
+    first cliff; the cliff is the nearer edge, and crossing it would add <strong>$1,189</strong> a year for the
+    one spouse who reaches Medicare in 2028.
+  </p>
+
+  <h3>A 67-year-old single filer whose senior deduction shrinks</h3>
+  <p>
+    Single, age 67, $90,000 of AGI, converting $60,000 in 2026. The $6,000 senior deduction is already reduced to
+    $5,100 by the 6% phase-out, and the conversion cuts it to $1,500, so the deduction falls by <strong>$3,600</strong>
+    on top of the ordinary tax. Taxable income rises from $66,750 to $130,350 and the federal tax from $9,397 to
+    $23,882 — <strong>$14,485</strong>, or 24.1% of the conversion, on a bracket that only says 24% for the top
+    slice. MAGI lands at $150,000, past the $141,000 second band of the 2027 schedule, so the projected 2028
+    premium jumps two bands: <strong>$2,989</strong> a year more for one person. That takes the all-in rate to 29.1%.
+  </p>
+</section>
+
+<section class="section wrap faq" id="faq">
+  <h2>Frequently asked questions</h2>
+  <details><summary>Why does one dollar over an IRMAA threshold cost so much?</summary>
+    <p>IRMAA is a cliff, not a phase-in. Crossing a MAGI threshold by a single dollar puts you in the next premium band for the whole year, for both spouses if both are on Medicare. In 2027 the first cliff raises the Part B premium from $209.40 to $293.10 a month and adds a $15.40 Part D adjustment, which is $1,189.20 a year for one person and $2,378.40 for a couple.</p></details>
+  <details><summary>Which year's IRMAA brackets apply to my conversion?</summary>
+    <p>Premiums use the tax return from two years earlier, so a 2025 conversion sets 2027 premiums, a 2026 conversion sets 2028 premiums and a 2027 conversion sets 2029 premiums. CMS publishes each premium year in November of the year before. This page lets you pick the published schedule; the 2027 schedule is the most recent one, and it is the closest available picture of the thresholds your conversion will face. Thresholds are indexed to inflation, so the real cliff two years out is usually a few thousand dollars higher.</p></details>
+  <details><summary>How does the calculator estimate MAGI?</summary>
+    <p>MAGI for IRMAA is adjusted gross income plus tax-exempt interest, plus excluded foreign earned income and a few housing allowances. Enter your AGI before the conversion and, if you hold municipal bonds, the tax-exempt interest separately. Qualified dividends and long-term gains are already inside AGI, so they raise the IRMAA side of the calculation without being taxable at ordinary rates.</p></details>
+  <details><summary>Why do I have to enter capital gains separately?</summary>
+    <p>Because a conversion pushes gains up the 0/15/20% ladder. The 0% band is only as wide as the room between your ordinary taxable income and the top of that band. Converting $1 of ordinary income can move a dollar of long-term gain from the 0% band into the 15% band, which makes the real marginal cost of that dollar 12% or 22% plus 15% — the 27% zone retirees hit without noticing.</p></details>
+  <details><summary>What is the $6,000 senior deduction and why does converting reduce it?</summary>
+    <p>The Working Families Tax Cuts created an extra deduction of $6,000 per person age 65 or older for tax years 2025 through 2028, on top of the ordinary standard deduction. It is reduced by 6% of MAGI above $75,000 for single filers and $150,000 for joint filers, and married couples filing separately cannot claim it. A Roth conversion raises MAGI, so each dollar of conversion in that range also removes six cents of deduction, which adds about 1.4 to 2.2 percentage points to the true marginal rate.</p></details>
+  <details><summary>Does a Roth conversion trigger the 3.8% net investment income tax?</summary>
+    <p>The conversion itself is not net investment income, so it is never directly taxed by section 1411. It raises MAGI, though, and once MAGI passes $200,000 single, $250,000 joint or $125,000 separate, your interest, dividends, rents and capital gains become exposed to the surtax up to the amount of that investment income. This page prices that effect separately so the all-in rate is honest.</p></details>
+  <details><summary>Is the break-even number a forecast?</summary>
+    <p>No. It answers one narrow question: if the tax on the conversion is paid from outside the IRA and the converted money grows at 5% a year, how long before the tax-free growth outweighs paying a lower rate later? When your future bracket is above the all-in rate the conversion wins on rate from day one and the answer is immediate. Otherwise the number grows fast and is very sensitive to the return you assume.</p></details>
+  <details><summary>Should I convert to the top of a bracket or up to an IRMAA cliff?</summary>
+    <p>Whichever edge comes first. A conversion that stops exactly at a cliff edge can be worth thousands more than one that sails $500 past it, because the cliff costs the full annual premium jump for a single dollar of income. Set the conversion to the headroom figure and compare the all-in rate with the next few thousand dollars before you file the conversion paperwork.</p></details>
+  <details><summary>Does this include state income tax?</summary>
+    <p>No. It models federal ordinary brackets, the federal standard and senior deductions, the 0/15/20% capital-gain bands, the 3.8% surtax and Medicare premiums. Most states tax a conversion in the year it happens at their own ordinary rates, and a few exempt part of retirement income, so the state bill is additional and can be material in California, New York, Oregon or Minnesota.</p></details>
+</section>
+
+<section class="section wrap">
+  <h2>Other free calculators on LoodaTools</h2>
+  <div class="cards-related">
+    <a class="rel" href="https://loodatools.com/aca-magi-cliff/"><b>ACA MAGI &amp; subsidy cliff calculator</b><span>The other MAGI cliff that punishes a conversion dollar — and the 401(k)/HSA levers that move it.</span></a>
+    <a class="rel" href="https://loodatools.com/tax-harvest/"><b>Tax-loss harvesting calculator</b><span>If you hold gains outside the IRA, harvest the loss before you convert and stop the 27% push.</span></a>
+    <a class="rel" href="https://loodatools.com/rsu-withholding-gap/"><b>RSU withholding gap &amp; safe harbor</b><span>Wage-side version of the same question: what you will owe after the flat 22% withholding.</span></a>
+    <a class="rel" href="https://loodatools.com/schedule-1a-w4/"><b>Schedule 1-A deduction stack + W-4 translator</b><span>The senior deduction and the other new deductions, turned into payroll withholding.</span></a>
+  </div>
+</section>
+
+<section class="wrap">
+  <!-- kmong-cta:start -->
+  <aside class="kmc" aria-label="Kmong spreadsheet service">
+    <div class="kmc-in">
+      <span class="kmc-tag">Kmong · spreadsheet &amp; automation</span>
+      <p class="kmc-t">Want this as a spreadsheet, or a calculator of your own?</p>
+      <p class="kmc-d">Excel &amp; Google Sheets automation · from ₩15,000 · revisions included</p>
+    </div>
+    <div class="kmc-act">
+      <a class="kmc-btn" href="https://kmong.com/gig/916498" target="_blank" rel="noopener noreferrer">View on Kmong <span aria-hidden="true">→</span></a>
+      <a class="kmc-lnk" href="https://kmong.com/@%EC%83%9D%ED%99%9C%EC%9E%90%EB%8F%99%ED%99%94%EB%85%B8%ED%8A%B8" target="_blank" rel="noopener noreferrer">All services</a>
+    </div>
+  </aside>
+  <style>
+  .kmc{max-width:var(--maxw);margin:30px auto 6px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;text-align:left}
+  .kmc-in{flex:1 1 300px;min-width:0}
+  .kmc-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--accent2);background:var(--surface2);border-radius:999px;padding:3px 9px;margin-bottom:8px}
+  .kmc-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:var(--ink)}
+  .kmc-d{margin:0;font-size:12.8px;line-height:1.6;color:var(--muted)}
+  .kmc-act{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+  .kmc-btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:10px;white-space:nowrap}
+  .kmc-lnk{font-size:12.5px;color:var(--muted)}
+  </style>
+  <!-- kmong-cta:end -->
+</section>
+
+<footer class="wrap">
+  <p>
+    <strong>Disclaimer.</strong> Educational estimate, not tax, legal or investment advice. It models 2026 and 2027
+    federal ordinary brackets, the standard and senior deductions, the 0/15/20% capital-gain bands, the 3.8% net
+    investment income tax and Medicare Part B and Part D income-related premiums. It does not model the alternative
+    minimum tax, itemised deductions other than the standard ones, credits, IRMAA life-changing-event appeals,
+    RMD timing, state income tax or the five-year rules. Conversion amounts, the pro-rata rule on after-tax IRA
+    basis and your actual Medicare premium are your custodian's and Social Security's numbers to confirm.
+  </p>
+  <p>© LoodaTools · <a href="https://loodatools.com/">all calculators</a> · <a href="https://loodatools.com/privacy.html">privacy</a></p>
+</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="exportCanvas" width="1080" height="1350" aria-hidden="true"></canvas>
+
+<script src="engine.js?v=20261216a"></script>
+<script src="app.js?v=20261216a"></script>
+</body>
+</html>
