@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roth Conversion &amp; IRMAA Cliff Calculator 2026–2027 — LoodaTools</title>
-<meta name="description" content="How much Roth conversion fits before the next federal bracket and the next Medicare IRMAA cliff, on the published 2026 and 2027 IRS and CMS tables. No login.">
+<title>Roth Conversion IRMAA Cliff Calculator 2026–2027: How Much Can You Convert? | LoodaTools</title>
+<meta name="description" content="How much can I convert to Roth without hitting IRMAA in 2026? Enter your AGI, filing status and gains to see the federal bracket headroom, the Medicare IRMAA cliff (single, MFJ and MFS tiers) and the senior deduction phase-out on the published 2026 and 2027 IRS and CMS tables. No login.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://loodatools.com/roth-irmaa-optimizer/">
 <meta name="theme-color" content="#f5f7fb">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LoodaTools">
-<meta property="og:title" content="Roth conversion &amp; IRMAA cliff calculator — 2026 and 2027">
+<meta property="og:title" content="Roth Conversion IRMAA Cliff Calculator 2026–2027: How Much Can You Convert?">
 <meta property="og:description" content="Convert up to the next bracket or the next Medicare IRMAA cliff. Published 2026 and 2027 tables, the 2-year lookback, the senior deduction phase-out and the 0/15/20% gains stack, in one screen.">
 <meta property="og:url" content="https://loodatools.com/roth-irmaa-optimizer/">
 <meta property="og:locale" content="en_US">
@@ -40,7 +40,11 @@
       "isAccessibleForFree": true,
       "datePublished": "2026-12-16",
       "dateModified": "2026-12-16",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "featureList": [
         "2026 and 2027 federal brackets and standard deduction from Rev. Proc. 2025-32 and 2026-35",
         "Medicare IRMAA cliffs for the 2026 and 2027 premium years, single / joint / separate",
@@ -54,8 +58,18 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Web tools", "item": "https://loodatools.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Roth conversion & IRMAA cliff optimizer", "item": "https://loodatools.com/roth-irmaa-optimizer/" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Web tools",
+          "item": "https://loodatools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Roth conversion & IRMAA cliff optimizer",
+          "item": "https://loodatools.com/roth-irmaa-optimizer/"
+        }
       ]
     },
     {
@@ -64,47 +78,90 @@
         {
           "@type": "Question",
           "name": "Why does one dollar over an IRMAA threshold cost so much?",
-          "acceptedAnswer": { "@type": "Answer", "text": "IRMAA is a cliff, not a phase-in. Crossing a MAGI threshold by a single dollar puts you in the next premium band for the whole year, for both spouses if both are on Medicare. In 2027 the first cliff raises the Part B premium from $209.40 to $293.10 a month and adds a $15.40 Part D adjustment, which is $1,189.20 a year for one person and $2,378.40 for a couple." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "IRMAA is a cliff, not a phase-in. Crossing a MAGI threshold by a single dollar puts you in the next premium band for the whole year, for both spouses if both are on Medicare. In 2027 the first cliff raises the Part B premium from $209.40 to $293.10 a month and adds a $15.40 Part D adjustment, which is $1,189.20 a year for one person and $2,378.40 for a couple."
+          }
         },
         {
           "@type": "Question",
           "name": "Which year's IRMAA brackets apply to my conversion?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Premiums use the tax return from two years earlier, so a 2025 conversion sets 2027 premiums, a 2026 conversion sets 2028 premiums and a 2027 conversion sets 2029 premiums. CMS publishes each premium year in November of the year before. This page lets you pick the published schedule; the 2027 schedule is the most recent one, and it is the closest available picture of the thresholds your conversion will face. Thresholds are indexed to inflation, so the real cliff two years out is usually a few thousand dollars higher." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Premiums use the tax return from two years earlier, so a 2025 conversion sets 2027 premiums, a 2026 conversion sets 2028 premiums and a 2027 conversion sets 2029 premiums. CMS publishes each premium year in November of the year before. This page lets you pick the published schedule; the 2027 schedule is the most recent one, and it is the closest available picture of the thresholds your conversion will face. Thresholds are indexed to inflation, so the real cliff two years out is usually a few thousand dollars higher."
+          }
         },
         {
           "@type": "Question",
           "name": "How does the calculator estimate MAGI?",
-          "acceptedAnswer": { "@type": "Answer", "text": "MAGI for IRMAA is adjusted gross income plus tax-exempt interest, plus excluded foreign earned income and a few housing allowances. Enter your AGI before the conversion and, if you hold municipal bonds, the tax-exempt interest separately. Qualified dividends and long-term gains are already inside AGI, so they raise the IRMAA side of the calculation without being taxable at ordinary rates." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MAGI for IRMAA is adjusted gross income plus tax-exempt interest, plus excluded foreign earned income and a few housing allowances. Enter your AGI before the conversion and, if you hold municipal bonds, the tax-exempt interest separately. Qualified dividends and long-term gains are already inside AGI, so they raise the IRMAA side of the calculation without being taxable at ordinary rates."
+          }
         },
         {
           "@type": "Question",
           "name": "Why do I have to enter capital gains separately?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Because a conversion pushes gains up the 0/15/20% ladder. The 0% band is only as wide as the room between your ordinary taxable income and the top of that band. Converting $1 of ordinary income can move a dollar of long-term gain from the 0% band into the 15% band, which makes the real marginal cost of that dollar 12% or 22% plus 15% — the 27% zone retirees hit without noticing." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because a conversion pushes gains up the 0/15/20% ladder. The 0% band is only as wide as the room between your ordinary taxable income and the top of that band. Converting $1 of ordinary income can move a dollar of long-term gain from the 0% band into the 15% band, which makes the real marginal cost of that dollar 12% or 22% plus 15% — the 27% zone retirees hit without noticing."
+          }
         },
         {
           "@type": "Question",
           "name": "What is the $6,000 senior deduction and why does converting reduce it?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The Working Families Tax Cuts created an extra deduction of $6,000 per person age 65 or older for tax years 2025 through 2028, on top of the ordinary standard deduction. It is reduced by 6% of MAGI above $75,000 for single filers and $150,000 for joint filers, and married couples filing separately cannot claim it. A Roth conversion raises MAGI, so each dollar of conversion in that range also removes six cents of deduction, which adds about 1.4 to 2.2 percentage points to the true marginal rate." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Working Families Tax Cuts created an extra deduction of $6,000 per person age 65 or older for tax years 2025 through 2028, on top of the ordinary standard deduction. It is reduced by 6% of MAGI above $75,000 for single filers and $150,000 for joint filers, and married couples filing separately cannot claim it. A Roth conversion raises MAGI, so each dollar of conversion in that range also removes six cents of deduction, which adds about 1.4 to 2.2 percentage points to the true marginal rate."
+          }
         },
         {
           "@type": "Question",
           "name": "Does a Roth conversion trigger the 3.8% net investment income tax?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The conversion itself is not net investment income, so it is never directly taxed by section 1411. It raises MAGI, though, and once MAGI passes $200,000 single, $250,000 joint or $125,000 separate, your interest, dividends, rents and capital gains become exposed to the surtax up to the amount of that investment income. This page prices that effect separately so the all-in rate is honest." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The conversion itself is not net investment income, so it is never directly taxed by section 1411. It raises MAGI, though, and once MAGI passes $200,000 single, $250,000 joint or $125,000 separate, your interest, dividends, rents and capital gains become exposed to the surtax up to the amount of that investment income. This page prices that effect separately so the all-in rate is honest."
+          }
         },
         {
           "@type": "Question",
           "name": "Is the break-even number a forecast?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. It answers one narrow question: if the tax on the conversion is paid from outside the IRA and the converted money grows at 5% a year, how long before the tax-free growth outweighs paying a lower rate later? When your future bracket is above the all-in rate the conversion wins on rate from day one and the answer is immediate. Otherwise the number grows quickly and is very sensitive to the return you assume." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It answers one narrow question: if the tax on the conversion is paid from outside the IRA and the converted money grows at 5% a year, how long before the tax-free growth outweighs paying a lower rate later? When your future bracket is above the all-in rate the conversion wins on rate from day one and the answer is immediate. Otherwise the number grows fast and is very sensitive to the return you assume."
+          }
         },
         {
           "@type": "Question",
           "name": "Should I convert to the top of a bracket or up to an IRMAA cliff?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Whichever edge comes first. Fill the cheaper of the two: a conversion that stops exactly at a cliff edge can be worth thousands more than one that sails $500 past it, because the cliff costs the full annual premium jump for a single dollar of income. Run both amounts here and compare the all-in rate before you submit the paperwork." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Whichever edge comes first. A conversion that stops exactly at a cliff edge can be worth thousands more than one that sails $500 past it, because the cliff costs the full annual premium jump for a single dollar of income. Set the conversion to the headroom figure and compare the all-in rate with the next few thousand dollars before you file the conversion paperwork."
+          }
         },
         {
           "@type": "Question",
           "name": "Does this include state income tax?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. It models federal ordinary brackets, the federal standard and senior deductions, the 0/15/20% capital-gain bands, the 3.8% surtax and Medicare premiums. Most states tax a conversion in the year it happens at their own ordinary rates, and a few exempt part of retirement income, so the state bill is additional and can be material in California, New York, Oregon or Minnesota." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It models federal ordinary brackets, the federal standard and senior deductions, the 0/15/20% capital-gain bands, the 3.8% surtax and Medicare premiums. Most states tax a conversion in the year it happens at their own ordinary rates, and a few exempt part of retirement income, so the state bill is additional and can be material in California, New York, Oregon or Minnesota."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What MAGI triggers IRMAA tier 1 in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For 2026 premiums the first IRMAA tier starts above $109,000 of MAGI for single filers, above $218,000 for married filing jointly, and at $109,000 for married filing separately (which jumps straight into a higher band). These are the thresholds in the calculator's 2026 IRMAA schedule."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a 2026 conversion affect 2028 premiums?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. IRMAA uses the tax return from two years earlier: a 2025 conversion sets 2027 premiums, a 2026 conversion sets 2028 premiums and a 2027 conversion sets 2029 premiums. CMS publishes each premium year in November of the year before."
+          }
         }
       ]
     }
@@ -411,6 +468,12 @@ break-even years = ln(all-in rate ÷ future rate) ÷ ln(1.05)</div>
     <p>Whichever edge comes first. A conversion that stops exactly at a cliff edge can be worth thousands more than one that sails $500 past it, because the cliff costs the full annual premium jump for a single dollar of income. Set the conversion to the headroom figure and compare the all-in rate with the next few thousand dollars before you file the conversion paperwork.</p></details>
   <details><summary>Does this include state income tax?</summary>
     <p>No. It models federal ordinary brackets, the federal standard and senior deductions, the 0/15/20% capital-gain bands, the 3.8% surtax and Medicare premiums. Most states tax a conversion in the year it happens at their own ordinary rates, and a few exempt part of retirement income, so the state bill is additional and can be material in California, New York, Oregon or Minnesota.</p></details>
+  <details><summary>What MAGI triggers IRMAA tier 1 in 2026?</summary>
+    <p>For 2026 premiums the first IRMAA tier starts above $109,000 of MAGI for single filers, above $218,000 for married filing jointly, and at $109,000 for married filing separately (which jumps straight into a higher band). These are the thresholds in the calculator's 2026 IRMAA schedule.</p>
+  </details>
+  <details><summary>Does a 2026 conversion affect 2028 premiums?</summary>
+    <p>Yes. IRMAA uses the tax return from two years earlier: a 2025 conversion sets 2027 premiums, a 2026 conversion sets 2028 premiums and a 2027 conversion sets 2029 premiums. CMS publishes each premium year in November of the year before.</p>
+  </details>
 </section>
 
 <section class="section wrap">
