@@ -296,7 +296,7 @@
 
   function drawCard(r) {
     var c = $("exportCanvas"), g = c.getContext("2d");
-    var W = 1080, H = 1350, fam = '-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+    var W = 1080, H = 1350, fam = '-apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif';
     var grad = g.createLinearGradient(0, 0, W, H);
     grad.addColorStop(0, "#0b1e3f");
     grad.addColorStop(1, "#08343a");
@@ -318,14 +318,13 @@
       (r.input.status === "mfj" ? " / " + r.input.spouseAge : ""), 92, 306);
 
     g.fillStyle = "rgba(255,255,255,.10)";
-    roundRect(g, 92, 344, W - 184, 190, 22); g.fill();
+    roundRect(g, 92, 344, W - 184, 208, 22); g.fill();
     g.fillStyle = "#b8c9ee"; g.font = "600 24px " + fam;
     g.fillText("Federal tax on the conversion", 120, 392);
-    var big = money(r.extraTax);
     g.fillStyle = "#ffffff"; g.font = "800 84px " + fam;
-    g.fillText(big, 120, 486);
+    g.fillText(money(r.extraTax), 120, 480);
     g.fillStyle = "#9fc3d8"; g.font = "400 24px " + fam;
-    g.fillText(pct(r.effectiveRate) + " effective · " + pct(r.allInRate) + " all-in with IRMAA and NIIT", 120 + g.measureText(big).width + 24, 486);
+    g.fillText(pct(r.effectiveRate) + " effective · " + pct(r.allInRate) + " all-in with IRMAA and NIIT", 120, 522);
 
     var rows = [
       ["Conversion", money(r.input.conv)],
