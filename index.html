@@ -168,6 +168,38 @@
   ]
 }
 </script>
+<style id="dens-css">
+.dens-answer{max-width:1080px;margin:18px auto 0;padding:14px 18px;border-left:4px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.08);line-height:1.6;font-size:15.5px}
+.dens-answer p{margin:0 0 8px}
+.dens-answer p:last-child{margin-bottom:0}
+.dens-answer .dens-no{font-size:14.2px;opacity:.92}
+.dens-block{max-width:1080px;margin:26px auto 0;padding:20px 22px;box-sizing:border-box;border:1px solid rgba(127,127,127,.35);border-radius:16px;background:rgba(127,127,127,.06)}
+.dens-block h2{margin:0 0 10px;font-size:22px;line-height:1.3}
+.dens-block h3{margin:18px 0 6px;font-size:16.5px}
+.dens-block p,.dens-block li{font-size:14.8px;line-height:1.62}
+.dens-block ul{padding-left:20px;margin:6px 0 10px}
+.dens-block a{text-decoration:underline;text-underline-offset:2px}
+.dens-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px}
+.dens-tbl{width:100%;border-collapse:collapse;font-size:13.8px;line-height:1.45;min-width:560px}
+.dens-tbl th,.dens-tbl td{border:1px solid rgba(127,127,127,.35);padding:7px 9px;text-align:left;vertical-align:top}
+.dens-tbl thead th{background:rgba(127,127,127,.14);font-weight:700;white-space:nowrap}
+.dens-tbl tr:nth-child(even) td{background:rgba(127,127,127,.04)}
+.dens-note{font-size:12.6px;opacity:.72;margin:4px 0 0}
+.dens-src{font-size:13.6px;line-height:1.7;margin:10px 0 0}
+.dens-src a{text-decoration:underline;text-underline-offset:2px}
+.dens-assume{max-width:1080px;margin:26px auto 0;padding:16px 20px;box-sizing:border-box;border:1px dashed rgba(127,127,127,.55);border-radius:14px;background:rgba(127,127,127,.05);font-size:13.8px;line-height:1.6}
+.dens-assume h2{font-size:16px;margin:0 0 6px}
+.dens-assume ul{margin:4px 0 0;padding-left:20px}
+.dens-assume li{margin:0 0 3px}
+.dens-more{max-width:1080px;margin:26px auto 0;padding:0 0 4px;font-size:14.8px;line-height:1.7}
+.dens-more h2{font-size:18px;margin:0 0 6px}
+.dens-more a{text-decoration:underline;text-underline-offset:2px}
+.ad-slot{margin:26px auto;clear:both;text-align:center;max-width:1080px}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px}
+@media(max-width:600px){.ad-slot:not([hidden]){min-height:250px}}
+@media(max-width:560px){.dens-block{padding:16px 14px}.dens-answer{padding:12px 14px}}
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
 <script>
@@ -176,6 +208,7 @@
   gtag('js', new Date());
   gtag('config', 'G-T49T0RE5WC');
 </script>
+
 </head>
 <body>
 <a class="skip" href="#calculator">Skip to the calculator</a>
@@ -214,6 +247,12 @@
     <span class="badge">CMS 2026 &amp; 2027 IRMAA</span>
   </div>
 </section>
+
+<section class="dens-answer" aria-label="Short answer">
+  <p><strong>Short answer.</strong> Convert up to whichever edge comes first: the top of your current federal tax bracket, or the next <strong>Medicare IRMAA</strong> cliff. For 2027 premiums the first tier starts above <strong>$112,000</strong> of MAGI (single) or <strong>$224,000</strong> (married filing jointly), and one dollar over costs <strong>$1,189.20 a year per person</strong> in Medicare Part B and Part D &mdash; $2,378.40 for a couple. IRMAA runs on a <strong>two-year lookback</strong>: a 2026 conversion sets your 2028 premium, a 2027 conversion sets 2029. The calculator applies the published 2026 and 2027 brackets, the 0/15/20% capital-gain stack, the 3.8% net investment income tax, the $6,000 senior deduction phase-out and the IRMAA tiers on one screen.</p>
+  <p class="dens-no"><strong>Don&rsquo;t use this calculator if</strong> you need state income tax, AMT or a multi-year conversion ladder modeled, or you are converting past an employer plan&rsquo;s limits &mdash; this prices one conversion year against the federal and IRMAA tables only.</p>
+</section>
+<div class="ad-slot" data-ad-slot="top" hidden></div>
 
 <section class="layout wrap" id="calculator">
   <form class="panel" id="inputs" autocomplete="off" novalidate>
@@ -370,6 +409,9 @@
   </div>
 </section>
 
+<div class="ad-slot" data-ad-slot="result" hidden></div>
+
+
 <section class="section wrap" id="method">
   <h2>How the numbers are produced</h2>
   <p>
@@ -417,9 +459,7 @@ break-even years = ln(all-in rate ÷ future rate) ÷ ln(1.05)</div>
     long horizon, and the number of years grows fast.
   </p>
   <p class="src">
-    Sources: IRS Rev. Proc. 2025-32 (tax year 2026), Rev. Proc. 2026-35 and IR-2026-133 (tax year 2027),
-    IRC §151(d)(5)(C) and IRS Pub. 6142 (senior deduction), IRC §1411 (net investment income tax),
-    CMS 2026 and 2027 Medicare Part B fact sheets, SSA POMS HI 01101.020 (2027 IRMAA tables).
+    Sources: <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener nofollow">IRS Rev. Proc. 2025-32</a> (tax year 2026), <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener nofollow">Rev. Proc. 2026-35</a> (tax year 2027), IRC &sect;151(d)(5)(C) and <a href="https://www.irs.gov/newsroom/schedule-1-a-additional-deductions-what-to-know-about-the-new-form" target="_blank" rel="noopener nofollow">IRS Schedule 1-A guidance</a> (senior deduction), <a href="https://www.law.cornell.edu/uscode/text/26/1411" target="_blank" rel="noopener nofollow">IRC &sect;1411</a> (net investment income tax), <a href="https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles" target="_blank" rel="noopener nofollow">CMS 2026</a> and <a href="https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles" target="_blank" rel="noopener nofollow">2027 Medicare Part B fact sheets</a>, <a href="https://secure.ssa.gov/apps10/poms.nsf/lnx/0601101020" target="_blank" rel="noopener nofollow">SSA POMS HI 01101.020</a> (2027 IRMAA tables).
   </p>
 </section>
 
@@ -446,6 +486,41 @@ break-even years = ln(all-in rate ÷ future rate) ÷ ln(1.05)</div>
     slice. MAGI lands at $150,000, past the $141,000 second band of the 2027 schedule, so the projected 2028
     premium jumps two bands: <strong>$2,989</strong> a year more for one person. That takes the all-in rate to 29.1%.
   </p>
+</section>
+
+<section class="dens-block" id="traps" aria-labelledby="trapsTitle">
+  <h2 id="trapsTitle">Two traps that catch high-income retirees</h2>
+  <h3>1 &middot; One dollar over the cliff &mdash; with a two-year lag</h3>
+  <p>Married couple, both 65 or older, $220,000 of AGI before the conversion, 2027 schedule. Converting
+  <strong>$4,000</strong> lands MAGI at exactly $224,000 &mdash; still in the base tier. Federal tax on the conversion
+  is $932.80, a 23.3% all-in rate. Converting <strong>$4,001</strong> puts MAGI at $224,001: IRMAA adds
+  <strong>$2,378.40</strong> for the couple and the all-in cost of the conversion jumps to $3,311.43 &mdash;
+  <strong>82.8%</strong> of the amount converted. That premium bill arrives in 2029, two years after the 2027 return
+  the income was reported on.</p>
+  <h3>2 &middot; The 27% zone inside the 12% bracket</h3>
+  <p>Single filer, $40,000 of ordinary taxable income and $20,000 of long-term gains. Only $9,450 of those gains fit
+  in the 0% band (it ends at $49,450 of taxable income for a single filer in 2026). Each dollar converted pushes a
+  dollar of gain from 0% into 15%, on top of the 12% on the conversion itself: <strong>27% per dollar</strong>, not 12%.
+  A $9,450 conversion that stays inside the 12% bracket costs about $2,551.50 &mdash; the bracket math alone would say
+  $1,134.</p>
+  <h3>IRMAA cliffs: 2026 vs 2027 premium year</h3>
+  <div class="dens-scroll">
+  <table class="dens-tbl">
+    <thead><tr><th>Filing status</th><th>2026 premiums: first tier over</th><th>2027 premiums: first tier over</th><th>2027 IRMAA jump at the first cliff, per person</th><th>Lookback for 2027 premiums</th></tr></thead>
+    <tbody>
+      <tr><td>Single / head of household</td><td>$109,000</td><td>$112,000</td><td>$1,189.20 / yr</td><td>2025 tax return</td></tr>
+      <tr><td>Married filing jointly</td><td>$218,000</td><td>$224,000</td><td>$1,189.20 / yr</td><td>2025 tax return</td></tr>
+      <tr><td>Married filing separately</td><td>$109,000 (jumps straight to the third band)</td><td>$112,000 (jumps straight to the third band)</td><td>$6,586.80 / yr</td><td>2025 tax return</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="dens-note">Per person per year, Part B + Part D: 2027 tier 1 is $293.10 + $15.40 a month against the
+  $209.40 standard Part B premium; the MFS first band is $670.00 + $88.30. CMS 2027 Medicare fact sheet; SSA POMS
+  HI 01101.020; IRC &sect;1839(i).</p>
+  <p>The same MAGI figure drives the <a href="https://loodatools.com/aca-magi-cliff/">ACA 400% FPL cliff</a>. If the
+  gains came from a concentrated stock position, run the <a href="https://loodatools.com/tax-harvest/">tax-loss
+  harvesting calculator</a> first and stop the 0% band push. Paying the conversion tax out of RSU pay? Start with the
+  <a href="https://loodatools.com/rsu-withholding-gap/">RSU withholding gap calculator</a>.</p>
 </section>
 
 <section class="section wrap faq" id="faq">
@@ -475,6 +550,17 @@ break-even years = ln(all-in rate ÷ future rate) ÷ ln(1.05)</div>
     <p>Yes. IRMAA uses the tax return from two years earlier: a 2025 conversion sets 2027 premiums, a 2026 conversion sets 2028 premiums and a 2027 conversion sets 2029 premiums. CMS publishes each premium year in November of the year before.</p>
   </details>
 </section>
+
+<div class="dens-assume">
+  <h2>Assumptions &amp; limitations</h2>
+  <ul>
+    <li><strong>Tax year:</strong> 2026 and 2027 federal tables (Rev. Proc. 2025-32; Rev. Proc. 2026-35). One conversion year per calculation.</li>
+    <li><strong>Deductions:</strong> the standard deduction plus the age-65 add-on is assumed; itemized deductions, credits, QBI and AMT are not modeled.</li>
+    <li><strong>State income tax is not included</strong> &mdash; most states tax the conversion in the year it happens.</li>
+    <li><strong>IRMAA:</strong> the 2026 or 2027 CMS schedule you choose stands in for the premium year two years after the conversion (2026 conversion &rarr; 2028 premium); inflation indexing beyond the published schedule is not projected.</li>
+    <li>Break-even assumes the tax is paid from outside the IRA and 5% annual growth. Educational estimate &mdash; confirm with a CPA before filing.</li>
+  </ul>
+</div>
 
 <section class="section wrap">
   <h2>Other free calculators on LoodaTools</h2>
