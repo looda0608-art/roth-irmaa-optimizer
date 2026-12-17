@@ -240,13 +240,14 @@
 
   /* People whose Part B / Part D premium the conversion can move. A conversion
      in year Y lands in the premium year Y+2, so a 63-year-old enrolled at 65
-     already feels it. If the user says they are on Medicare, count at least one. */
+     already feels it. If nobody reaches 65 by the premium year there is no IRMAA
+     to pay yet, so the count is genuinely zero. */
   function medicarePeople(age, spouseAge, status, include) {
     if (!include) return 0;
     var n = 0;
     if (age >= 63) n++;
     if (status === "mfj" && spouseAge >= 63) n++;
-    return Math.max(n, 1);
+    return n;
   }
 
   /* --------------------------------------------------------------- scenario */
@@ -279,6 +280,7 @@
 
     var sch = irmaaSchedule(irmaaYear, status);
     var tiers = sch.tiers;
+    var premiumYear = year + 2;
     var people = medicarePeople(age, spouseAge, status, includeIrmaa);
     var t0 = tierIndex(tiers, magi0);
     var t1 = tierIndex(tiers, magi1);
@@ -315,6 +317,13 @@
     }
 
     var warnings = [];
+    if (includeIrmaa && people === 0) {
+      warnings.push({
+        kind: "info",
+        text: "No one in this household reaches 65 by " + premiumYear + ", the premium year this conversion sets, so no IRMAA applies. " +
+          "The federal tax on the conversion still applies."
+      });
+    }
     if (people && irmaaDelta > 0) {
       warnings.push({
         kind: "danger",
@@ -355,6 +364,41 @@
     if (conv >= ira && ira > 0) {
       warnings.push({ kind: "info", text: "You are converting the whole traditional IRA balance. A full conversion has no pro-rata problem if every IRA is empty at year end." });
     }
+    if (conv > 0 && ira > 0 && conv < ira) {
+      warnings.push({
+        kind: "info",
+        text: "Pro-rata rule (Form 8606): every traditional, SEP and SIMPLE IRA you own is one pool, so a partial conversion carries its share of after-tax basis with it. " +
+          "If 10% of your combined IRA is nondeductible, 90% of this " + money(conv) + " is taxable — you cannot convert only the after-tax dollars."
+      });
+    }
+    if (conv > 0 && people > 0) {
+      warnings.push({
+        kind: "info",
+        text: "Form SSA-44 will not undo this. It only re-prices Medicare premiums after a listed life-changing event (marriage, divorce, death of a spouse, work stoppage or reduction, loss of income-producing property not at your direction, loss of pension, employer settlement). " +
+          "A Roth conversion is one-time income, not a life-changing event, so the higher premium stands for " + premiumYear + "."
+      });
+    }
+    if (conv > 0) {
+      warnings.push({
+        kind: "info",
+        text: "A conversion cannot be reversed: since 2018 a traditional-to-Roth conversion cannot be recharacterized, so the tax is locked in for " + year + " even if the market falls."
+      });
+    }
+    if (status === "mfs" && people > 0 && t1 > 0) {
+      warnings.push({
+        kind: "warn",
+        text: "Married filing separately compresses the IRMAA bands: the first band ends at " + money(tiers[1].over) +
+          " and the next one already costs " + money(irmaaMonthly(tiers, 1) * 12) + " a year per person, with no middle steps. " +
+          "MFS also loses the senior deduction."
+      });
+    }
+    if (status === "mfj" && people > 0 && conv > 0) {
+      warnings.push({
+        kind: "info",
+        text: "Filing-status risk: these cliffs are the joint scale. If your spouse dies, the survivor files single, whose first IRMAA band starts at " +
+          money(IRMAA[sch.year].single[1].over) + " instead of " + money(tiers[1].over) + " — the same MAGI can then sit several bands higher."
+      });
+    }
     if (conv > 0 && future <= allIn) {
       warnings.push({
         kind: "info",
@@ -383,6 +427,8 @@
       niitDelta: niitDelta,
       irmaa: {
         year: sch.year,
+        premiumYear: premiumYear,
+        estimated: premiumYear > 2027,
         tiers: tiers,
         people: people,
         tierBefore: t0,

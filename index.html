@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="The federal bracket headroom and the IRMAA cliff in one screen, with the published IRS and CMS tables.">
 <meta name="twitter:image" content="https://loodatools.com/roth-irmaa-optimizer/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 22V10m0 6h14m0-6v12' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261216a">
+<link rel="stylesheet" href="style.css?v=20261217d">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,7 +39,7 @@
       "description": "Computes the federal income tax on a traditional-to-Roth IRA conversion for tax year 2026 or 2027 using the published inflation-adjusted brackets, the standard deduction, the enhanced senior deduction with its 6% phase-out and the 0/15/20% capital-gain stack, then applies the Medicare Part B and Part D income-related monthly adjustment amounts (IRMAA) for the premium year two years later and reports the headroom to the next bracket and to the next IRMAA cliff.",
       "isAccessibleForFree": true,
       "datePublished": "2026-12-16",
-      "dateModified": "2026-12-16",
+      "dateModified": "2026-12-17",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -160,7 +160,39 @@
           "name": "Does a 2026 conversion affect 2028 premiums?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. IRMAA uses the tax return from two years earlier: a 2025 conversion sets 2027 premiums, a 2026 conversion sets 2028 premiums and a 2027 conversion sets 2029 premiums. CMS publishes each premium year in November of the year before."
+            "text": "Yes. IRMAA uses the tax return from two years earlier: a 2025 conversion sets 2027 premiums, a 2026 conversion sets 2028 premiums and a 2027 conversion sets 2029 premiums. CMS publishes each premium year in November of the year before, so 2028 and 2029 are not published yet and their thresholds will be indexed higher than the 2027 table."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I appeal the premium with Form SSA-44 after a conversion?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. SSA-44 only re-prices IRMAA after a major life-changing event: death of a spouse, marriage, divorce or annulment, work stoppage, work reduction, loss of income-producing property not at your direction, loss of employer pension, or an employer settlement. A Roth conversion is one-time income, not a life-changing event, and Social Security's operating manual lists an IRA conversion among the events that do not qualify. If you also retired in the same year, retirement is the event to use."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the pro-rata rule and does it change the tax on my conversion?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every traditional, SEP and SIMPLE IRA you own is one pool for this purpose (IRC §408(d)(2)). If the pool is 10% after-tax basis, then 10% of the conversion is tax-free and 90% is taxable, whatever account the money comes from — you cannot convert only the nondeductible dollars while a pre-tax balance exists. Basis is tracked on Form 8606. This calculator assumes no basis, so it shows the full conversion as taxable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I undo a Roth conversion if the market falls?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Since 2018 a traditional-to-Roth conversion cannot be recharacterized (IRC §408A(d)(6)), so the conversion and its tax are final for the year. That is why converting in tranches through the year beats a single December conversion, and why the tax should be paid from money outside the IRA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to the IRMAA cliff if my filing status changes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The bands are per filing status. A surviving spouse files single the next year, and the single bands start at roughly half the joint MAGI, so a conversion sized to the joint cliff can sit several bands higher on the survivor's return. Married filing separately is compressed the other way: three bands instead of six, with the first one ending early. The calculator warns when a conversion crosses either edge."
           }
         }
       ]
@@ -241,6 +273,7 @@
     being pushed out of the 0% band.
   </p>
   <div class="badges">
+    <span class="badge">2026-12-17 · v2</span>
     <span class="badge">No login</span>
     <span class="badge">Runs in your browser</span>
     <span class="badge">Rev. Proc. 2025-32 &amp; 2026-35</span>
@@ -310,7 +343,7 @@
       <div class="field">
         <label for="taxExempt">Tax-exempt interest ($)</label>
         <input id="taxExempt" type="number" min="0" step="1000" value="0" inputmode="numeric">
-        <p class="hint">Municipal bond interest. Not in AGI, but it counts toward IRMAA MAGI.</p>
+        <p class="hint">Municipal bond interest. Not in AGI, but IRMAA MAGI is AGI <em>plus</em> tax-exempt interest (plus excluded foreign earned income, which is not modelled), so it moves the cliff.</p>
       </div>
       <div class="field">
         <label for="nii">Net investment income ($)</label>
@@ -347,7 +380,7 @@
     <div class="field">
       <label for="irmaaYear">IRMAA schedule to apply</label>
       <select id="irmaaYear">
-        <option value="2027" selected>2027 Part B / Part D (published 2026-11-17)</option>
+        <option value="2027" selected>2027 Part B / Part D (published 2026-11-17) — closest proxy</option>
         <option value="2026">2026 Part B / Part D (published 2025-11-14)</option>
       </select>
       <p class="hint" id="lookback">A 2027 conversion moves your 2029 premiums. CMS has not published 2029; the 2027 schedule is the closest published picture.</p>
@@ -411,6 +444,16 @@
 
 <div class="ad-slot" data-ad-slot="result" hidden></div>
 
+
+<section class="section wrap" id="guardrails">
+  <h2>Four things the tax estimate does not fix</h2>
+  <ol>
+    <li><strong>Form SSA-44 will not undo it.</strong> SSA-44 asks Social Security to use a more recent tax year after a listed life-changing event: death of a spouse, marriage, divorce or annulment, work stoppage, work reduction, loss of income-producing property not at your direction, loss of employer pension, or an employer settlement. A Roth conversion is none of these — Social Security's operating manual treats an IRA conversion as one-time income, not a life-changing event — so the higher premium for the lookback year stands. The events are judged on their own terms: if you also retired that year, retirement is the event SSA-44 can use, not the conversion.</li>
+    <li><strong>Pro-rata rule — Form 8606.</strong> Every traditional, SEP and SIMPLE IRA you own is treated as one contract (IRC §408(d)(2)), so a partial conversion carries its proportion of after-tax basis instead of isolating it. With $50,000 of nondeductible basis in a $500,000 pool, 10% of every converted dollar is tax-free and 90% is taxable — the calculator treats the whole conversion as taxable, which is the conservative case for a pool with no basis.</li>
+    <li><strong>The conversion is irrevocable.</strong> Since 2018 a traditional-to-Roth conversion cannot be recharacterized (IRC §408A(d)(6); IRC §408A(d)(6) replaced the old two-step), so if the assets fall after the conversion you have paid tax on a value that no longer exists. Convert in tranches through the year rather than one December lump, and keep the tax money outside the IRA.</li>
+    <li><strong>Filing status can change the cliff.</strong> These are the joint IRMAA bands; a surviving spouse files single, whose first band starts at about half the joint MAGI. A conversion sized to the joint cliff can land several bands higher on the survivor's return. Married filing separately is the other extreme: the bands collapse into three, so the first dollar over the line jumps most of the way up.</li>
+  </ol>
+</section>
 
 <section class="section wrap" id="method">
   <h2>How the numbers are produced</h2>
@@ -547,7 +590,19 @@ break-even years = ln(all-in rate ÷ future rate) ÷ ln(1.05)</div>
     <p>For 2026 premiums the first IRMAA tier starts above $109,000 of MAGI for single filers, above $218,000 for married filing jointly, and at $109,000 for married filing separately (which jumps straight into a higher band). These are the thresholds in the calculator's 2026 IRMAA schedule.</p>
   </details>
   <details><summary>Does a 2026 conversion affect 2028 premiums?</summary>
-    <p>Yes. IRMAA uses the tax return from two years earlier: a 2025 conversion sets 2027 premiums, a 2026 conversion sets 2028 premiums and a 2027 conversion sets 2029 premiums. CMS publishes each premium year in November of the year before.</p>
+    <p>Yes. IRMAA uses the tax return from two years earlier: a 2025 conversion sets 2027 premiums, a 2026 conversion sets 2028 premiums and a 2027 conversion sets 2029 premiums. CMS publishes each premium year in November of the year before, so 2028 and 2029 are not published yet and the thresholds for them will be indexed higher than the 2027 table shown here. The calculator names the premium year the conversion actually sets and flags it as an estimate.</p>
+  </details>
+  <details><summary>Can I appeal the premium with Form SSA-44 after a conversion?</summary>
+    <p>No. SSA-44 only re-prices IRMAA after a major life-changing event: death of a spouse, marriage, divorce or annulment, work stoppage, work reduction, loss of income-producing property not at your direction, loss of employer pension, or an employer settlement. A Roth conversion is one-time income, not a life-changing event, and Social Security's operating manual lists an IRA conversion among the events that do not qualify. If you also retired in the same year, retirement is the event to use — the conversion neither qualifies nor disqualifies you.</p>
+  </details>
+  <details><summary>What is the pro-rata rule and does it change the tax on my conversion?</summary>
+    <p>Every traditional, SEP and SIMPLE IRA you own is one pool for this purpose (IRC §408(d)(2)). If the pool is 10% after-tax basis, then 10% of the conversion is tax-free and 90% is taxable, whatever account the money comes from — you cannot convert only the nondeductible dollars while a pre-tax balance exists. Basis is tracked on Form 8606. This calculator assumes no basis, so it shows the full conversion as taxable; if you have basis, the real tax is lower by the basis share.</p>
+  </details>
+  <details><summary>Can I undo a Roth conversion if the market falls?</summary>
+    <p>No. Since 2018 a traditional-to-Roth conversion cannot be recharacterized (IRC §408A(d)(6)), so the conversion and its tax are final for the year. That is why converting in tranches through the year beats a single December conversion, and why the tax should be paid from money outside the IRA.</p>
+  </details>
+  <details><summary>What happens to the IRMAA cliff if my filing status changes?</summary>
+    <p>The bands are per filing status. A surviving spouse files single the next year, and the single bands start at roughly half the joint MAGI, so a conversion sized to the joint cliff can sit several bands higher on the survivor's return. Married filing separately is compressed the other way: three bands instead of six, with the first one ending early, so the first dollar over the line jumps most of the way to the top. The calculator warns when a conversion crosses either edge.</p>
   </details>
 </section>
 
@@ -663,12 +718,20 @@ break-even years = ln(all-in rate ÷ future rate) ÷ ln(1.05)</div>
   </p>
   <p>© LoodaTools · <a href="https://loodatools.com/">all calculators</a> · <a href="https://loodatools.com/privacy.html">privacy</a></p>
 </footer>
+
+<details class="updatelog">
+  <summary>Update log — v2, 2026-12-17</summary>
+  <ul>
+    <li><strong>v2 · 2026-12-17</strong> — The premium year a conversion actually sets (year + 2) is named in the stats, the IRMAA table and the lookback note, and marked as an estimate wherever CMS has not published it. IRMAA MAGI is now described on the input itself as AGI plus tax-exempt interest. The 65-and-over test no longer assumes someone is on Medicare: a household with nobody reaching 65 in the premium year is told IRMAA does not apply. New guardrail section and FAQ on Form SSA-44 (a conversion is not a life-changing event), the Form 8606 pro-rata rule, the irrevocability of a conversion since 2018, and the joint-to-single cliff risk (plus the compressed MFS bands), with matching engine warnings.</li>
+    <li><strong>v1 · 2026-12-16</strong> — First release: 2026–2027 brackets, senior deduction phase-out, 0/15/20% gain stack, 3.8% surtax, IRMAA cliffs and the 2-year lookback.</li>
+  </ul>
+</details>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="exportCanvas" width="1080" height="1350" aria-hidden="true"></canvas>
 
-<script src="engine.js?v=20261216a"></script>
-<script src="app.js?v=20261216a"></script>
+<script src="engine.js?v=20261217d"></script>
+<script src="app.js?v=20261217d"></script>
 </body>
 </html>

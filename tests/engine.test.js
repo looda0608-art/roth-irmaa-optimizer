@@ -138,6 +138,36 @@
   ok("taxable never negative", h.taxable, 0);
   ok("no tax on income under the deduction", h.tax, 0);
 
+  /* ------------------------------------------------ premium year and coverage */
+  var p26 = E.compute({ year: 2026, status: "mfj", age: 63, spouseAge: 61, agi: 120000, conv: 60000, ira: 850000, medicare: true, irmaaYear: 2027 });
+  ok("premium year is conversion year + 2", p26.irmaa.premiumYear, 2028);
+  ok("unpublished premium year is flagged as an estimate", p26.irmaa.estimated, true);
+  ok("one person on Medicare in 2028", p26.irmaa.people, 1);
+  ok("60-year-olds are not counted", E.medicarePeople(60, 58, "mfj", true), 0);
+  ok("63-year-old is counted (turns 65 in the premium year)", E.medicarePeople(63, 58, "mfj", true), 1);
+  ok("both 63+ in a joint return counted", E.medicarePeople(64, 63, "mfj", true), 2);
+  ok("single status never counts the spouse", E.medicarePeople(64, 64, "single", true), 1);
+  var young = E.compute({ year: 2027, status: "mfj", age: 50, spouseAge: 48, agi: 120000, conv: 50000, ira: 400000, medicare: true, irmaaYear: 2027 });
+  ok("no IRMAA before Medicare age", young.irmaa.people, 0);
+  ok("no premium delta before Medicare age", young.irmaa.delta, 0);
+  ok("age warning raised", young.warnings.some(function (w) { return /reaches 65/.test(w.text); }), true);
+
+  /* ------------------------------------------------------ the four guardrails */
+  ok("SSA-44 warning names the life-changing events",
+    p26.warnings.some(function (w) { return /SSA-44/.test(w.text) && /life-changing/.test(w.text); }), true);
+  ok("pro-rata warning raised on a partial conversion",
+    p26.warnings.some(function (w) { return /Pro-rata/.test(w.text); }), true);
+  ok("irrevocability warning raised",
+    p26.warnings.some(function (w) { return /cannot be reversed/.test(w.text); }), true);
+  ok("joint filer sees the survivor filing-status risk",
+    p26.warnings.some(function (w) { return /Filing-status risk/.test(w.text); }), true);
+  var mfsCross = E.compute({ year: 2027, status: "mfs", age: 66, spouseAge: 66, agi: 120000, conv: 30000, ira: 500000, medicare: true, irmaaYear: 2027 });
+  ok("MFS crosses into the compressed band", mfsCross.irmaa.tierAfter > 0, true);
+  ok("MFS warning explains the compression",
+    mfsCross.warnings.some(function (w) { return /compresses the IRMAA bands/.test(w.text); }), true);
+  var noIrm = E.compute({ year: 2027, status: "single", age: 66, agi: 120000, conv: 30000, ira: 500000, medicare: false, irmaaYear: 2027 });
+  ok("medicare off means no IRMAA and no guardrail", noIrm.irmaa.people, 0);
+
   var pass = tests.filter(function (t) { return t.pass; }).length;
   var fails = tests.filter(function (t) { return !t.pass; });
   (typeof window !== "undefined" ? window : globalThis).__loodaRothTests = {

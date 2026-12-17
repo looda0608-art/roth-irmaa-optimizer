@@ -76,7 +76,8 @@
     $("kCliff").textContent = !r.irmaa.people ? "Medicare off"
       : (r.irmaa.headroom === Infinity ? "Top band" : money(r.irmaa.headroom));
     $("kCliffSub").textContent = !r.irmaa.people ? "IRMAA not applied"
-      : "IRMAA " + r.irmaa.year + " schedule, " + r.irmaa.people + (r.irmaa.people > 1 ? " people" : " person");
+      : "IRMAA " + r.irmaa.premiumYear + (r.irmaa.estimated ? " (est.)" : "") + " · " +
+        r.irmaa.people + (r.irmaa.people > 1 ? " people" : " person");
 
     /* alerts */
     var box = $("alerts");
@@ -144,11 +145,14 @@
     }).join("");
     $("irmaaNote").textContent = "Highlighted band = where this conversion lands. " +
       (r.irmaa.people ? r.irmaa.people + (r.irmaa.people > 1 ? " people" : " person") + " on Medicare; " : "") +
-      "amounts are per person per month. Income year " + r.input.year + " sets premium year " + (r.input.year + 2) + ".";
+      "amounts are per person per month. Income year " + r.input.year + " sets premium year " + r.irmaa.premiumYear +
+      (r.irmaa.estimated
+        ? " — CMS has not published that year yet, so the " + r.irmaa.year + " schedule stands in and the real thresholds will be indexed higher."
+        : " — that is the published schedule.");
 
-    $("lookback").textContent = "A " + r.input.year + " conversion moves your " + (r.input.year + 2) +
-      " premiums. " + (r.input.year + 2 > 2027
-        ? "CMS has not published " + (r.input.year + 2) + "; the selected schedule is the closest published picture."
+    $("lookback").textContent = "A " + r.input.year + " conversion moves your " + r.irmaa.premiumYear +
+      " premiums (two-year lookback). " + (r.irmaa.premiumYear > 2027
+        ? "CMS publishes each premium year in the preceding November, so " + r.irmaa.premiumYear + " is an inflation estimate: this " + r.irmaa.year + " schedule is the closest published picture and its thresholds will rise a little."
         : "That is the published schedule.");
 
     drawChart(r);
