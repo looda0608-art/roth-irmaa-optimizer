@@ -380,10 +380,10 @@
       else q.set(f, $(f).value);
     });
     q.set("med", $("medicare").checked ? "1" : "0");
-    return location.origin + location.pathname + "?" + q.toString();
+    return location.origin + location.pathname + "#" + q.toString();
   }
   function loadUrl() {
-    var q = new URLSearchParams(location.search);
+    var q = new URLSearchParams((location.hash || '').replace(/^#/, '') || location.search);
     if (![...q.keys()].length) return false;
     if (q.get("year")) setRadio("year", q.get("year"));
     if (q.get("status")) setRadio("status", q.get("status"));

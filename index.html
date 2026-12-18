@@ -768,6 +768,24 @@ break-even years = ln(all-in rate ÷ future rate) ÷ ln(1.05)</div>
 </section>
 
 <section class="wrap">
+<!-- looda:basis -->
+<details class="basis">
+  <summary><span>Method, basis date and change log</span><span class="b-sub">Tax years 2026–2029 · basis 2026-12-18</span></summary>
+  <div class="basis-b">
+<p><span class="b-k">What it uses</span>A Roth conversion adds to this year's ordinary income but also raises MAGI two years later for Medicare IRMAA. The tool stacks the conversion on top of AGI and other income, walks the 2026/2027 brackets and NIIT, then adds the IRMAA surcharge for the year you select (2027 or later, two-year lookback).</p>
+<p><span class="b-k">Core formulas</span>The all-in rate is the number to compare against the rate you expect to pay later; the IRMAA cliff is a step that can cost more than the bracket it sits next to.</p>
+<span class="b-f">Taxable conversion income = AGI + conversion − deductions
+Federal tax = bracket ladder on that amount (+3.8% NIIT over the MAGI threshold)
+IRMAA = surcharge for the MAGI tier two years earlier (per person, per month × 12)
+All-in rate = (federal + NIIT + IRMAA) ÷ conversion</span>
+<p><span class="b-k">Worked example</span>Defaults — age 63, $120,000 AGI, $60,000 conversion, 2027 IRMAA year — give a 19.1% effective and all-in rate on the $60,000 converted, $71,450 of room to the next bracket and $44,000 to the next IRMAA cliff.</p>
+<p><span class="b-k">Official sources</span><a href="https://www.cms.gov/medicare/health-drug-plans/part-d/basic-resources/beneficiary" target="_blank" rel="noopener nofollow">CMS Medicare Part B/D IRMAA</a> · <a href="https://www.irs.gov/publications/p590a" target="_blank" rel="noopener nofollow">IRS Publication 590-A</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener nofollow">Rev. Proc. 2025-32</a></p>
+<ul class="b-hist"><li><time datetime="2026-12-18">2026-12-18</time>Method and change-log block added; result link (#) copy added</li><li><time datetime="2026-12-17">2026-12-17</time>"About this tool" block added</li><li><time datetime="2026-12-16">2026-12-16</time>Calculator published</li></ul>
+  </div>
+</details>
+<!-- /looda:basis -->
+
+
 <!-- eat:start -->
 <aside class="eat" aria-label="About this tool">
   <p class="eat-row"><span class="eat-tag">About this tool</span><span><b>Publisher</b> <a href="/about/">LoodaTools</a></span><span><b>Last reviewed</b> <time datetime="2026-12-18">2026-12-18</time></span><span><b>Sources</b> IRS · CMS · US DOL public materials</span></p>
@@ -777,6 +795,11 @@ break-even years = ln(all-in rate ÷ future rate) ÷ ln(1.05)</div>
 <!-- eat:end -->
 
 </section>
+
+
+<!-- looda:recent -->
+<div class="lrec" id="looda-recent" data-looda-recent hidden></div>
+<!-- /looda:recent -->
 
 <footer class="wrap">
   <p>
@@ -804,5 +827,9 @@ break-even years = ln(all-in rate ÷ future rate) ÷ ln(1.05)</div>
 
 <script src="engine.js?v=20261217d"></script>
 <script src="app.js?v=20261217d"></script>
+<!-- looda:cfg -->
+<script>window.LOODA_PAGE={"key":"roth-irmaa-optimizer","name":"Roth 전환 + IRMAA 최적화","name_en":"Roth conversion & IRMAA","group":"미국 건보·은퇴·절벽"};</script>
+<script src="/assets/looda-ux.js?v=20261218" defer></script>
+<!-- /looda:cfg -->
 </body>
 </html>
