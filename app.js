@@ -160,7 +160,7 @@
 
   function nextRate(r) {
     var b = E.TAX[r.input.year].bracket[r.input.status];
-    for (var i = 0; i < b.length; i++) if (r.after.taxable < b[i][0]) return b[i][1];
+    for (var i = 0; i < b.length; i++) if (r.after.ordinaryTaxable < b[i][0]) return b[i][1];
     return 0.37;
   }
 
@@ -178,6 +178,8 @@
     var narrow = W < 520;
     var H = narrow ? 214 : 252, padL = 10, padR = 10, top = 30, base = H - (narrow ? 60 : 68);
     var agi = r.input.agi, conv = r.input.conv, ded = r.after.deduction;
+    /* bracket edges are ordinary-income edges: gains already in taxable income sit on top, so shift the bands by them too */
+    var bandShift = ded + Math.max(0, r.after.taxable - r.after.ordinaryTaxable);
     var brackets = E.TAX[r.input.year].bracket[r.input.status];
     var status = (r.input.status === "hoh") ? "single" : r.input.status;
     var tiers = E.IRMAA[r.irmaa.year][status];
@@ -196,7 +198,7 @@
     var prev = 0, cols = ["#64748b", "#0d9488", "#2563eb", "#7c3aed", "#c026d3", "#dc2626", "#7f1d1d"];
     brackets.forEach(function (b, i) {
       var hi = isFinite(b[0]) ? b[0] : maxX;
-      var x1 = x(prev + ded), x2 = x(hi + ded);
+      var x1 = x(prev + bandShift), x2 = x(hi + bandShift);
       if (x2 > x1) {
         s += '<rect x="' + x1 + '" y="' + top + '" width="' + (x2 - x1) + '" height="' + (base - top) +
           '" fill="' + cols[i % 7] + '" opacity=".075"/>';

@@ -112,7 +112,7 @@
           "name": "What is the $6,000 senior deduction and why does converting reduce it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Working Families Tax Cuts created an extra deduction of $6,000 per person age 65 or older for tax years 2025 through 2028, on top of the ordinary standard deduction. It is reduced by 6% of MAGI above $75,000 for single filers and $150,000 for joint filers, and married couples filing separately cannot claim it. A Roth conversion raises MAGI, so each dollar of conversion in that range also removes six cents of deduction, which adds about 1.4 to 2.2 percentage points to the true marginal rate."
+            "text": "The Working Families Tax Cuts created an extra deduction of $6,000 per person age 65 or older for tax years 2025 through 2028, on top of the ordinary standard deduction. Each person's $6,000 is reduced by 6% of MAGI above $75,000 for single filers and $150,000 for joint filers, so it is gone at $175,000 and $250,000, and married couples filing separately cannot claim it. A Roth conversion raises MAGI, so each dollar of conversion in that range also removes six cents of deduction for each person 65 or older, which adds about 1.3 to 1.4 percentage points per person to the true marginal rate in the 22% and 24% brackets."
           }
         },
         {
@@ -582,7 +582,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
   row.addEventListener('click',function(){setOpen(row.getAttribute('aria-expanded')!=='true');});
   f.addEventListener('submit',function(e){
     if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
-    pg.value=location.href;
+    pg.value=location.origin+location.pathname; /* the fragment can carry the user's inputs: never send it with the note */
     b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
     try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
   });
@@ -606,7 +606,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 
   <h3>1 · Taxable income</h3>
   <div class="formula">taxable income = AGI − (standard deduction + aged add-on × people 65+ + senior deduction)
-senior deduction = max(0, $6,000 × people 65+ − 6% × max(0, MAGI − $75,000 single / $150,000 joint))</div>
+senior deduction = people 65+ × max(0, $6,000 − 6% × max(0, MAGI − $75,000 single / $150,000 joint))</div>
   <p>
     AGI before the conversion is what you enter. The standard deduction is the Rev. Proc. amount for your filing
     status; a filer 65 or older adds $1,700 if married ($1,650 in 2026) or $2,100 if unmarried ($2,050 in 2026), plus the temporary $6,000 senior deduction.
@@ -653,7 +653,7 @@ break-even years = ln(all-in rate ÷ future rate) ÷ ln(1.05)</div>
   <h3>A couple converting $60,000 with one spouse two years from Medicare</h3>
   <p>
     Married filing jointly, ages 63 and 61, $120,000 of AGI before the conversion, tax year 2026, Medicare
-    toggle on. Taxable income goes from $87,800 to $147,800, all of it inside the 22% band, so the federal tax
+    toggle on. Taxable income goes from $87,800 to $147,800: the first $13,000 of the conversion fills the 12% band and the other $47,000 is taxed at 22%, so the federal tax
     rises from $10,040 to $21,940 — <strong>$11,900</strong>, or 19.8% of the conversion. MAGI reaches
     $180,000, still inside the first band of the 2027 IRMAA schedule that stands in for the unpublished 2028
     one, so the premium does not move. There is $63,600 of room before the 24% band and $44,000 before the
@@ -677,9 +677,9 @@ break-even years = ln(all-in rate ÷ future rate) ÷ ln(1.05)</div>
   <h3>1 &middot; One dollar over the cliff &mdash; with a two-year lag</h3>
   <p>Married couple, both 65 or older, $220,000 of AGI before the conversion, 2027 schedule. Converting
   <strong>$4,000</strong> lands MAGI at exactly $224,000 &mdash; still in the base tier. Federal tax on the conversion
-  is $932.80, a 23.3% all-in rate. Converting <strong>$4,001</strong> puts MAGI at $224,001: IRMAA adds
-  <strong>$2,378.40</strong> for the couple and the all-in cost of the conversion jumps to $3,311.43 &mdash;
-  <strong>82.8%</strong> of the amount converted. That premium bill arrives in 2029, two years after the 2027 return
+  is $985.60, a 24.6% all-in rate. Converting <strong>$4,001</strong> puts MAGI at $224,001: IRMAA adds
+  <strong>$2,378.40</strong> for the couple and the all-in cost of the conversion jumps to $3,364.25 &mdash;
+  <strong>84.1%</strong> of the amount converted. That premium bill arrives in 2029, two years after the 2027 return
   the income was reported on.</p>
   <h3>2 &middot; The 27% zone inside the 12% bracket</h3>
   <p>Single filer, $40,000 of ordinary taxable income and $20,000 of long-term gains. Only $9,450 of those gains fit
@@ -718,7 +718,7 @@ break-even years = ln(all-in rate ÷ future rate) ÷ ln(1.05)</div>
   <details><summary>Why do I have to enter capital gains separately?</summary>
     <p>Because a conversion pushes gains up the 0/15/20% ladder. The 0% band is only as wide as the room between your ordinary taxable income and the top of that band. Converting $1 of ordinary income can move a dollar of long-term gain from the 0% band into the 15% band, which makes the real marginal cost of that dollar 12% or 22% plus 15% — the 27% zone retirees hit without noticing.</p></details>
   <details><summary>What is the $6,000 senior deduction and why does converting reduce it?</summary>
-    <p>The Working Families Tax Cuts created an extra deduction of $6,000 per person age 65 or older for tax years 2025 through 2028, on top of the ordinary standard deduction. It is reduced by 6% of MAGI above $75,000 for single filers and $150,000 for joint filers, and married couples filing separately cannot claim it. A Roth conversion raises MAGI, so each dollar of conversion in that range also removes six cents of deduction, which adds about 1.4 to 2.2 percentage points to the true marginal rate.</p></details>
+    <p>The Working Families Tax Cuts created an extra deduction of $6,000 per person age 65 or older for tax years 2025 through 2028, on top of the ordinary standard deduction. Each person's $6,000 is reduced by 6% of MAGI above $75,000 for single filers and $150,000 for joint filers, so it is gone at $175,000 and $250,000, and married couples filing separately cannot claim it. A Roth conversion raises MAGI, so each dollar of conversion in that range also removes six cents of deduction for each person 65 or older, which adds about 1.3 to 1.4 percentage points per person to the true marginal rate in the 22% and 24% brackets.</p></details>
   <details><summary>Does a Roth conversion trigger the 3.8% net investment income tax?</summary>
     <p>The conversion itself is not net investment income, so it is never directly taxed by section 1411. It raises MAGI, though, and once MAGI passes $200,000 single, $250,000 joint or $125,000 separate, your interest, dividends, rents and capital gains become exposed to the surtax up to the amount of that investment income. This page prices that effect separately so the all-in rate is honest.</p></details>
   <details><summary>Is the break-even number a forecast?</summary>

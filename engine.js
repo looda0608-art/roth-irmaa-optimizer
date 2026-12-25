@@ -27,7 +27,7 @@
         single: [[0, .10], [12400, .12], [50400, .22], [105700, .24], [201775, .32], [256225, .35], [640600, .37]],
         mfj:    [[0, .10], [24800, .12], [100800, .22], [211400, .24], [403550, .32], [512450, .35], [768700, .37]],
         mfs:    [[0, .10], [12400, .12], [50400, .22], [105700, .24], [201775, .32], [256225, .35], [384350, .37]],
-        hoh:    [[0, .10], [17700, .12], [67500, .22], [105700, .24], [201750, .32], [256200, .35], [640600, .37]]
+        hoh:    [[0, .10], [17700, .12], [67450, .22], [105700, .24], [201750, .32], [256200, .35], [640600, .37]]
       },
       std: { single: 16100, mfj: 32200, mfs: 16100, hoh: 24150 },
       aged: { married: 1650, unmarried: 2050 },
@@ -156,7 +156,9 @@
     if (year <= 2028 && status !== "mfs" && n65 > 0) {
       seniorFull = n65 * y.seniorDed;
       var start = (status === "mfj") ? y.seniorPhase.joint : y.seniorPhase.other;
-      senior = Math.max(0, seniorFull - Math.max(0, agi - start) * 0.06);
+      // IRC §151(d)(5)(C)(iii) / Schedule 1-A Part V: each person's $6,000 is cut by 6% of the excess,
+      // so two qualifying spouses lose 12 cents per dollar and the deduction is gone at $250,000.
+      senior = n65 * Math.max(0, y.seniorDed - Math.max(0, agi - start) * 0.06);
     }
     return {
       base: base,
@@ -274,8 +276,10 @@
     var after = incomeTax(year, status, agi + conv, ltcg, age, spouseAge);
     var extraTax = after.tax - before.tax;
 
-    var niit0 = netInvestmentIncomeTax(magi0, nii, status);
-    var niit1 = netInvestmentIncomeTax(magi1, nii, status);
+    // IRC §1411(d): this MAGI is AGI plus the foreign earned income exclusion. Tax-exempt
+    // interest is not part of it (it belongs only in the IRMAA MAGI above).
+    var niit0 = netInvestmentIncomeTax(agi, nii, status);
+    var niit1 = netInvestmentIncomeTax(agi + conv, nii, status);
     var niitDelta = niit1 - niit0;
 
     var sch = irmaaSchedule(irmaaYear, status);
@@ -298,9 +302,10 @@
     /* how much conversion room is left before the next cliff, from where you are */
     var cliffRoomTotal = people && upper !== Infinity ? Math.max(0, upper - magi0) : Infinity;
 
-    var edge = nextBracketEdge(year, status, after.taxable);
-    var headBracket = edge === Infinity ? Infinity : edge - after.taxable;
-    var marginalAfter = marginalRate(year, status, after.taxable);
+    // Ordinary brackets apply to ordinary taxable income; long-term gains stack on top of it.
+    var edge = nextBracketEdge(year, status, after.ordinaryTaxable);
+    var headBracket = edge === Infinity ? Infinity : edge - after.ordinaryTaxable;
+    var marginalAfter = marginalRate(year, status, after.ordinaryTaxable);
     var cgRateAfter = capitalGainsRate(year, status, after.taxable);
 
     var seniorLost = Math.max(0, before.deductionDetail.senior - after.deductionDetail.senior);
@@ -343,16 +348,19 @@
       warnings.push({
         kind: "warn",
         text: "The conversion phases out " + money(seniorLost) + " of the $6,000-per-person senior deduction " +
-          "(6% of MAGI above " + money(status === "mfj" ? 150000 : 75000) + "). That adds " +
-          pct(0.06 * marginalAfter) + " to the true marginal rate over this range."
+          "(6% of MAGI above " + money(status === "mfj" ? 150000 : 75000) + ", for each person 65 or older). That adds " +
+          pct(0.06 * after.deductionDetail.n65 * marginalAfter) + " to the true marginal rate over this range."
       });
     }
-    if (ltcg > 0 && cgRateAfter > capitalGainsRate(year, status, before.taxable)) {
+    // Fires whenever the conversion raises the tax on gains the filer already had, including
+    // the case where total taxable income was above the 0% band before the conversion.
+    var cgPushed = after.cgPart - before.cgPart;
+    if (ltcg > 0 && cgPushed > 0.5) {
       warnings.push({
         kind: "warn",
-        text: "The conversion pushes your long-term gains and qualified dividends from " +
-          pct(capitalGainsRate(year, status, before.taxable)) + " to " + pct(cgRateAfter) +
-          ", so part of the conversion is really taxed at " + pct(marginalAfter + cgRateAfter) + "."
+        text: "The conversion pushes long-term gains and qualified dividends you already had into a higher 0/15/20% band: " +
+          money(cgPushed) + " of extra tax on those gains, on top of the " + pct(marginalAfter) +
+          " ordinary rate on the conversion itself."
       });
     }
     if (niitDelta > 0) {
@@ -441,7 +449,7 @@
         roomTotal: cliffRoomTotal
       },
       bracket: {
-        marginalBefore: marginalRate(year, status, before.taxable),
+        marginalBefore: marginalRate(year, status, before.ordinaryTaxable),
         marginalAfter: marginalAfter,
         edge: edge,
         headroom: headBracket

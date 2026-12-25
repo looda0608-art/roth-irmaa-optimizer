@@ -50,7 +50,7 @@
   ok("2026 single 67 MAGI 70,000 full senior", E.deduction(2026, "single", 67, 40, 70000).senior, 6000);
   ok("2026 single 67 MAGI 175,000 phased out", E.deduction(2026, "single", 67, 40, 175000).senior, 0);
   ok("2026 mfj both 67 MAGI 150,000 full", E.deduction(2026, "mfj", 67, 67, 150000).senior, 12000);
-  ok("2026 mfj both 67 MAGI 200,000", E.deduction(2026, "mfj", 67, 67, 200000).senior, 9000);
+  ok("2026 mfj both 67 MAGI 200,000", E.deduction(2026, "mfj", 67, 67, 200000).senior, 6000);
   ok("2026 mfs gets no senior deduction", E.deduction(2026, "mfs", 70, 70, 90000).senior, 0);
   ok("2026 age 64 gets no senior deduction", E.deduction(2026, "single", 64, 40, 90000).senior, 0);
 
